@@ -78,7 +78,7 @@ final class Model: ObservableObject {
     Item(id: "pics", title: "My Pictures", icon: .sprite("icon_picture", tint: true)) { sh("open ~/Pictures") },
     Item(id: "control", title: "Control Panel", icon: .sprite("icon_gear", tint: true)) { sh("open -a 'System Settings'") },
     Item(id: "restart", title: "Restart Desktop", icon: .sprite("windose_logo", tint: false)) {
-      sh("brew services restart sketchybar; yabai --restart-service; killall Übersicht; sleep 1; open -a Übersicht")
+      sh("brew services restart sketchybar; aerospace reload-config; killall Übersicht; sleep 1; open -a Übersicht")
     },
     Item(id: "sleep", title: "Shut Down (Sleep)", icon: .sprite("icon_desktop_neru", tint: false)) { sh("pmset sleepnow") },
   ]

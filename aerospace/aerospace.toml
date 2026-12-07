@@ -1,0 +1,138 @@
+# AeroSpace — tiling without SIP changes. Its own workspaces, not macOS Spaces.
+# Only the six pinned apps (and Ghostty) tile; everything else opens floating on top.
+# ⌥F flips the focused window between tiling and floating.
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+after-startup-command = ['exec-and-forget open -gja Claude']
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+automatically-unhide-macos-hidden-apps = false
+key-mapping.preset = 'qwerty'
+persistent-workspaces = ['zen', 'claude', 'cmux', 'slack', 'discord', 'spotify']
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
+
+# Below the 36px SketchyBar.
+gaps.inner.horizontal = 10
+gaps.inner.vertical = 10
+gaps.outer.left = 12
+gaps.outer.bottom = 12
+gaps.outer.top = 48
+gaps.outer.right = 12
+
+# The app workspaces live on the external monitor when one is plugged in, else the laptop.
+[workspace-to-monitor-force-assignment]
+zen = ['^(?!built-in).*', 'built-in']
+claude = ['^(?!built-in).*', 'built-in']
+cmux = ['^(?!built-in).*', 'built-in']
+slack = ['^(?!built-in).*', 'built-in']
+discord = ['^(?!built-in).*', 'built-in']
+spotify = ['^(?!built-in).*', 'built-in']
+
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
+run = 'move-node-to-workspace zen'
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace claude'
+
+[[on-window-detected]]
+if.app-id = 'com.cmuxterm.app'
+run = 'move-node-to-workspace cmux'
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace slack'
+
+[[on-window-detected]]
+if.app-id = 'dev.vencord.vesktop'
+run = 'move-node-to-workspace discord'
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'move-node-to-workspace spotify'
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'layout tiling'
+
+# Everything else floats.
+[[on-window-detected]]
+if = 'true'
+run = 'layout floating'
+
+[mode.main.binding]
+# Focus / move / resize
+alt-h = 'focus --boundaries all-monitors-outer-frame left'
+alt-j = 'focus --boundaries all-monitors-outer-frame down'
+alt-k = 'focus --boundaries all-monitors-outer-frame up'
+alt-l = 'focus --boundaries all-monitors-outer-frame right'
+alt-n = 'focus dfs-next'
+alt-p = 'focus dfs-prev'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+alt-ctrl-h = 'join-with left'
+alt-ctrl-j = 'join-with down'
+alt-ctrl-k = 'join-with up'
+alt-ctrl-l = 'join-with right'
+alt-cmd-h = 'resize width -48'
+alt-cmd-l = 'resize width +48'
+alt-cmd-k = 'resize height -48'
+alt-cmd-j = 'resize height +48'
+alt-cmd-0 = 'balance-sizes'
+
+# Window state
+alt-f = 'layout floating tiling'
+alt-m = 'fullscreen'
+alt-e = 'layout tiles horizontal vertical'
+alt-shift-s = 'layout tiles accordion'
+alt-shift-f = 'macos-native-fullscreen'
+
+# Workspaces: numbers and letters
+alt-1 = 'workspace zen'
+alt-2 = 'workspace claude'
+alt-3 = 'workspace cmux'
+alt-4 = 'workspace slack'
+alt-5 = 'workspace discord'
+alt-6 = 'workspace spotify'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-z = 'workspace zen'
+alt-c = 'workspace claude'
+alt-t = 'workspace cmux'
+alt-a = 'workspace slack'
+alt-d = 'workspace discord'
+alt-s = 'workspace spotify'
+ctrl-alt-left = 'workspace --wrap-around prev'
+ctrl-alt-right = 'workspace --wrap-around next'
+
+# Send the focused window (and follow)
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window zen'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window claude'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window cmux'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window slack'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window discord'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window spotify'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+ctrl-alt-shift-z = 'move-node-to-workspace --focus-follows-window zen'
+ctrl-alt-shift-c = 'move-node-to-workspace --focus-follows-window claude'
+ctrl-alt-shift-t = 'move-node-to-workspace --focus-follows-window cmux'
+ctrl-alt-shift-a = 'move-node-to-workspace --focus-follows-window slack'
+ctrl-alt-shift-d = 'move-node-to-workspace --focus-follows-window discord'
+ctrl-alt-shift-s = 'move-node-to-workspace --focus-follows-window spotify'
+
+# System
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-ctrl-r = 'reload-config'

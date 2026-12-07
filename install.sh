@@ -3,8 +3,8 @@
 set -e
 R="$(cd "$(dirname "$0")" && pwd)"
 
-brew tap asmvik/formulae; brew tap felixkratz/formulae
-for f in asmvik/formulae/yabai asmvik/formulae/skhd felixkratz/formulae/sketchybar felixkratz/formulae/borders; do
+brew tap felixkratz/formulae
+for f in felixkratz/formulae/sketchybar felixkratz/formulae/borders; do
   brew trust --formula "$f" 2>/dev/null || true
 done
 brew bundle --file="$R/Brewfile"
@@ -16,8 +16,7 @@ link() { # link <repo path> <target>
   [ -e "$2" ] && mv "$2" "$2.bak"
   ln -s "$R/$1" "$2"
 }
-link yabai ~/.config/yabai
-link skhd ~/.config/skhd
+link aerospace ~/.config/aerospace
 link borders ~/.config/borders
 link sketchybar ~/.config/sketchybar
 link nso ~/.config/nso
@@ -28,8 +27,7 @@ link ghostty/claude-themes/nso.json ~/.claude/themes/nso.json
 tmp=$(mktemp); jq '.theme = "custom:nso"' ~/.claude/settings.json > "$tmp" && mv "$tmp" ~/.claude/settings.json
 link ubersicht/nso "$HOME/Library/Application Support/Übersicht/widgets/nso"
 
-yabai --start-service || yabai --restart-service
-skhd --start-service || skhd --restart-service
+open -a AeroSpace
 brew services restart sketchybar
 brew services restart borders
 "$R/launcher/build.sh"

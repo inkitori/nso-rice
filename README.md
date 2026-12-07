@@ -1,6 +1,6 @@
 # nso-rice
 
-Needy Streamer Overload macOS rice: yabai + skhd + borders, SketchyBar taskbar, Übersicht widgets, game-art wallpapers.
+Needy Streamer Overload macOS rice: AeroSpace + borders, SketchyBar taskbar, Übersicht widgets, game-art wallpapers.
 
 ```sh
 ./install.sh
@@ -8,7 +8,7 @@ Needy Streamer Overload macOS rice: yabai + skhd + borders, SketchyBar taskbar, 
 
 Launcher: ⌥Space or START (`launcher/`).
 
-Then: hide the macOS menu bar (Control Center → Automatically hide and show the menu bar → Always), and grant yabai/skhd Accessibility.
+Then: hide the macOS menu bar (Control Center → Automatically hide and show the menu bar → Always), and grant AeroSpace Accessibility.
 
 - Wallpaper: `~/.config/nso/wall.sh ame|kangel|galaxy|street|windose`
 - Re-extract from the game (needs it installed via Steam), in `nso/`:

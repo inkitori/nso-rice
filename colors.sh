@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rose Pine + custom pink palette — matches Ghostty's #a85e7a / #fff0f4.
-# 0xAARRGGBB — leading byte is alpha (yabai/borders format).
+# 0xAARRGGBB — leading byte is alpha (borders format).
 
 # pink/cream backdrop matching Ghostty
 export COLOR_BACKGROUND=0xff191724
