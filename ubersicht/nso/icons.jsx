@@ -15,7 +15,6 @@ const ICONS = [
   { img: "internet", name: "Internet", cmd: "open -a Zen" },
   { img: "youtube", name: "MeTube", cmd: "open https://youtube.com" },
   { img: "twitter", name: "Tweeter", cmd: "open https://x.com" },
-  { img: "game", name: "Games", cmd: "open -a Steam" },
   { img: "text", name: "Notes", cmd: "open -a Obsidian" },
   { img: "egosearch", name: "Ego Search", cmd: "\"$HOME/Applications/Windose Start.app/Contents/MacOS/WindoseStart\" --toggle" },
   { img: "darkness", name: "Darkness", cmd: "open -a Ghostty" },
