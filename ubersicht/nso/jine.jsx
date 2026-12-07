@@ -2,15 +2,14 @@ import { css } from "uebersicht";
 import { Win, C, A } from "./lib/theme.jsx";
 import { LINES } from "./lib/jine-lines.jsx";
 
-// Ticks once a second; every ~50 ticks Ame sends a new message.
+// Ame sends a new message on every refresh.
 export const command = "true";
-export const refreshFrequency = 1000;
+export const refreshFrequency = 50000;
 const pick = () => LINES[Math.floor(Math.random() * LINES.length)];
 
 const STICKERS = ["ok", "omg", "sad", "ignoring", "sorry", "melting", "love", "this", "selfie", "notcute"];
 
 export const initialState = {
-  tick: 0,
   msgs: [{ me: false, text: pick() }],
 };
 
@@ -18,12 +17,7 @@ export const updateState = (event, prev) => {
   if (event.type === "SEND") {
     return { ...prev, msgs: [...prev.msgs, { me: true, sticker: event.sticker }].slice(-30) };
   }
-  const tick = prev.tick + 1;
-  if (tick % 50 === 0) {
-    const text = pick();
-    return { tick, msgs: [...prev.msgs, { me: false, text }].slice(-30) };
-  }
-  return { ...prev, tick };
+  return { ...prev, msgs: [...prev.msgs, { me: false, text: pick() }].slice(-30) };
 };
 
 export const className = css`

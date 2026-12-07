@@ -41,7 +41,7 @@ sketchybar --add item front_app left \
 
 # Right side (added right-to-left)
 sketchybar --add item clock right \
-  --set clock icon.drawing=off label.padding_left=30 label.font="$FB" update_freq=1 \
+  --set clock icon.drawing=off label.padding_left=30 label.font="$FB" update_freq=30 \
     background.image.padding_left=4 script="$P/clock.sh"
 
 sketchybar --add item battery right \
@@ -53,7 +53,7 @@ sketchybar --add item volume right \
 
 sketchybar --add item cpu right \
   --set cpu icon.drawing=off label.padding_left=32 background.image="$I/icon_status_stress.png" \
-    background.image.scale=0.5 background.image.padding_left=4 update_freq=3 script="$P/cpu.sh"
+    background.image.scale=0.5 background.image.padding_left=4 update_freq=10 script="$P/cpu.sh"
 
 sketchybar --add item music right \
   --set music icon.drawing=off label.padding_left=30 background.image="$I/icon_taskbar_jine.png" \

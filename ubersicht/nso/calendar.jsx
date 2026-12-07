@@ -1,7 +1,7 @@
 import { css } from "uebersicht";
 import { Win, A, digits } from "./lib/theme.jsx";
 
-export const refreshFrequency = 1000;
+export const refreshFrequency = 15000;
 export const command = "true";
 
 export const className = css`

@@ -65,10 +65,6 @@ const tag = css`
   line-height: 1;
   padding: 3px 8px;
 `;
-const bob = css`
-  animation: bob 1.2s steps(2) infinite;
-  @keyframes bob { 50% { transform: translateY(-4px); } }
-`;
 
 export const render = ({ output }) => {
   const [line, mood] = say(output);
@@ -78,7 +74,7 @@ export const render = ({ output }) => {
         <span className={tag}>♥ AME</span>
         {line}
       </div>
-      <img className={bob} src={`${A}icon_status_${mood}.png`} width={96} height={80} style={{ imageRendering: "pixelated" }} />
+      <img src={`${A}icon_status_${mood}.png`} width={96} height={80} style={{ imageRendering: "pixelated" }} />
     </div>
   );
 };

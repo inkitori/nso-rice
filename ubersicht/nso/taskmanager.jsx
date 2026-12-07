@@ -11,7 +11,7 @@ disk=$(df -k /System/Volumes/Data | awk 'NR==2 {gsub("%","",$5); print $5}')
 echo "$(( $(date +%s) - boot )) $cpu $mem $disk"
 `;
 
-export const refreshFrequency = 2000;
+export const refreshFrequency = 10000;
 
 const N = 40;
 export const initialState = { up: 0, cpu: [], mem: [], disk: [] };
@@ -52,8 +52,6 @@ const huge = css`
   font-family: ${digits};
   font-size: 24px;
   line-height: 1;
-  span { animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
 `;
 
 const Spark = ({ data }) => {
@@ -94,7 +92,7 @@ export const render = ({ up, cpu, mem, disk }) => {
         <img src={`${A}icon_status_follower.png`} />
         <div>
           <div className={label}>Screen Time</div>
-          <div className={huge}>{d > 0 && <small style={{ fontSize: 16 }}>{d}d </small>}{h}<span>:</span>{m}</div>
+          <div className={huge}>{d > 0 && <small style={{ fontSize: 16 }}>{d}d </small>}{h}:{m}</div>
         </div>
       </div>
       <Stat icon="stress" name="CPU" values={cpu} />
