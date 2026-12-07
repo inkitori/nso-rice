@@ -140,5 +140,4 @@ alt-shift-d = 'move-node-to-workspace --focus-follows-window discord'
 alt-shift-s = 'move-node-to-workspace --focus-follows-window spotify'
 
 # System
-alt-enter = 'exec-and-forget open -na Ghostty'
 alt-ctrl-r = 'reload-config'
