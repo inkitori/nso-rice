@@ -18,12 +18,12 @@ persistent-workspaces = ['zen', 'claude', 'cmux', 'slack', 'discord', 'spotify']
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
 
-# Below the 36px SketchyBar.
+# Below the 36px SketchyBar. The notched laptop screen already keeps the menu bar strip free, so it needs less.
 gaps.inner.horizontal = 10
 gaps.inner.vertical = 10
 gaps.outer.left = 12
 gaps.outer.bottom = 12
-gaps.outer.top = 48
+gaps.outer.top = [{ monitor.'built-in' = 12 }, 48]
 gaps.outer.right = 12
 
 # The app workspaces live on the external monitor when one is plugged in, else the laptop.
@@ -40,12 +40,22 @@ if.app-id = 'app.zen-browser.zen'
 run = 'move-node-to-workspace zen'
 
 [[on-window-detected]]
-if.app-id = 'com.anthropic.claudefordesktop'
-run = 'move-node-to-workspace claude'
+if.app-id = 'com.mitchellh.ghostty'
+run = 'layout tiling'
 
 [[on-window-detected]]
 if.app-id = 'com.cmuxterm.app'
 run = 'move-node-to-workspace cmux'
+
+# Popups from the pinned apps (updaters, settings, sign-in...) float where you are instead of tiling.
+# Browser and terminals come first, since their titles are page and shell titles.
+[[on-window-detected]]
+if.window-title-regex-substring = '(?i)(updat|preferences|settings|about|welcome|sign.?in|log.?in|picture.in.picture)'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace claude'
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
@@ -58,10 +68,6 @@ run = 'move-node-to-workspace discord'
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
 run = 'move-node-to-workspace spotify'
-
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-run = 'layout tiling'
 
 # Everything else floats.
 [[on-window-detected]]
